@@ -1,6 +1,6 @@
 Here is a list of chain-able methods, details coming soon...
 
-Permanently transforms any property with a new computed value passed as a callback
+Permanently transforms all objects with either adding or altering a property, then calculating that property via result of a callback.  This cannot be undone unless you create a new JSQL object, even if you use .select();
 ```
 .transform("full_name", function(obj){
   return obj["first"] + obj["last"];
