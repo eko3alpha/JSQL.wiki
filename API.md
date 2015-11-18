@@ -1,5 +1,12 @@
 Here is a list of chain-able methods, details coming soon...
 
+Permanently transforms any property with a new computed value passed as a callback
+```
+.transform("full_name", function(obj){
+  return obj["first"] + obj["last"];
+});
+````
+
 Every query must start with .select()
 this is used to reset the internal matched values
 ```
