@@ -1,4 +1,3 @@
-## API
 Here is a list of chain-able methods, details coming soon...
 
 Every query must start with .select()
