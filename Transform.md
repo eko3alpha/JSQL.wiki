@@ -1,8 +1,8 @@
 # Transform
 
-##.transform( string , function )
+##.transform( function )
 
-Transform allows you to modify your object format within your collection.  The first argument is the new property name.  You can replace or add to existing properties. You can create as many .transform() calls as you want.  This will permanently transform your collection.  You can use this to map properties from an ajax call or creating new compound properties.
+Transform allows you to modify your objects within your collection. You can replace or add to existing properties. You can create as many .transform() calls as you want.  This will permanently transform your collection.  You can use this to map properties from an ajax call or creating new compound properties.
 
 ### Example 1 - Compound Value
 If you had the following collection and you wanted to have a property with the full name. You would use .transform() to create the new property.
@@ -23,10 +23,12 @@ var data = [
            ];
 
 var people = new JSQL(data);
-people.transform("full_name", function(obj){
-   return obj.first_name + ' ' + obj.last_name;
+people.transform(function(obj){
+   obj.full_name = obj.first_name + ' ' + obj.last_name;
 });
-
+```
+Any function passed into .transform() will have an object passed as an argument.  This allows you to have access to the current objects properties for modification.  In this example we're simply adding first and last names together. There is no need to return a value. This is what our new collection will look like.
+```
 people.get();
 
 /* result
@@ -50,9 +52,7 @@ people.get();
 ]
 */-------------------------------------------------------*/
 ```
-The first argument we passed in was "full_name".  The second argument is a function that will have the object as an argument passed to it.  This allows you to have access to the current objects properties for modification.  In this example we're simply adding first and last names together and returning the value.  This is what our new collection will look like.
-
-### Example 1 - Property Mapping
+### Example 2 - Property Mapping
 
 There is a third party API you want to use but provides data in a different format, you can use transform to modify the format of the objects.  Your system expects cammelCase but you "get_this".  Here is how you would modify your data.
 
@@ -75,10 +75,9 @@ var dataFromApi = [
 var people = new JSQL(dataFromApi);
 
 // convert the object
-people.transform("userId", function(obj){
-   var tmp = obj.user_id  // hold original user_id data temporarily
+people.transform(function(obj){
+   obj.userId = obj.user_id  // hold original user_id data temporarily
    delete obj.user_id;    // remove old property
-   return tmp;            // return original value
 }).get(); 
 
 /* result
@@ -99,6 +98,6 @@ people.transform("userId", function(obj){
 ]
 */-------------------------------------------------------*/
 ```
-What we did here was create a new property called "userId" then pass the original value of "user_id" to a temporary variable so we could delete the "user_id" property we didn't need, then we returned the original value.  In other words, converted "user_id" to "userId"
+What we did here was create a new property called "userId" and passed in the value of obj.user_id.  Then we deleted obj.user_id since we did not need that property anymore.
 
-That's two examples of how you could use transform.
+Many more examples to use transform coming soon!
