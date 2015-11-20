@@ -26,10 +26,7 @@ var people = new JSQL(data);
 people.transform("full_name", function(obj){
    return obj.first_name + ' ' + obj.last_name;
 });
-```
-The first argument we passed in was "full_name".  The second argument is a function that will have the object as an argument passed to it.  This allows you to have access to the current objects properties for modification.  In this example we're simply adding first and last names together and returning the value.  This is what our new collection will look like.
 
-```
 people.get();
 
 /* result
@@ -53,6 +50,7 @@ people.get();
 ]
 */-------------------------------------------------------*/
 ```
+The first argument we passed in was "full_name".  The second argument is a function that will have the object as an argument passed to it.  This allows you to have access to the current objects properties for modification.  In this example we're simply adding first and last names together and returning the value.  This is what our new collection will look like.
 
 ### Example 1 - Property Mapping
 
