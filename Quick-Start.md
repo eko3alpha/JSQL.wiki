@@ -5,7 +5,7 @@ Quick Start:
 ------
 
 Data used for the following examples.
-```
+```javascript
 var data = [
   { "name": "Portia Zamora", "age": 48, "city": "Morkhoven" },
   { "name": "Rahim Wiggins", "age": 42, "city": "Orlando" },
@@ -22,11 +22,11 @@ var data = [
 ];
 ```
 Once you have the data you can create a new JSQL object.
-```
+```javascript
 var people = new JSQL(data);
 ```
 Search for people who are 60 years old
-```
+```javascript
 people
 .select()
 .where('age', '60')
@@ -37,7 +37,7 @@ people
         { "name": "Ava Stark", "age": 60, "city": "Colombo" }
 ```
 Search for people where their name starts with 'jo' and have an age greater than 30.
-```
+```javascript
 people
 .select()
 .startsWith('name', 'jo')
@@ -49,7 +49,7 @@ people
         { "name": "Jordan Holden", "age": 40, "city": "Holman" }
 ```
 Search for name, age sort first by age then by name descending.
-```
+```javascript
 people
 .select('name', 'age')
 .sortBy({'age': 'asc', 'name': 'desc'})
@@ -74,7 +74,7 @@ people
 
 ```
 Search for all unique ages that are less than or equal to 55 sort by age.
-```
+```javascript
 people.select();
 people.lte('age', 55)
 people.sortBy('age', 'asc');
